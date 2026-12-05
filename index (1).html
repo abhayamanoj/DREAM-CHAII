@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Chai Group | Karak Chai and Malabar Snacks</title>
+<meta name="description" content="Dream Chai Group serves fresh karak chai, shakes and Kerala-style snacks in Saudi Arabia. Browse the menu and order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f3b3a;--amber:#f4a62a;--paper:#f3f7f4;--text:#17302e;--line:#cfdcd6;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 'DM Sans',system-ui,sans-serif;color:var(--text);background:var(--paper)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section{padding:72px 20px;scroll-margin-top:56px}
+.wrap{max-width:1050px;margin:0 auto}
+.dark{background:var(--ink);color:#fff}
+.btn,button.opt{display:inline-block;background:var(--amber);color:var(--ink);font:700 1rem 'DM Sans',sans-serif;padding:12px 22px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.off{opacity:.45;pointer-events:none}
+header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+nav{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+nav b{font:800 1.2rem 'Bricolage Grotesque',serif}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--amber)}
+#burger{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:8px;padding:4px 10px;font-size:1rem}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero p{max-width:34em;font-size:1.1rem}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.glass{width:100%;max-width:300px;justify-self:center}
+.steam{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:rise 4s ease-in-out infinite}
+.steam:nth-child(2){animation-delay:1.3s}.steam:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{transform:translateY(22px);opacity:0}40%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.steam{animation:none;opacity:.5}html{scroll-behavior:auto}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{margin:0 0 14px}
+.dark .card{background:#15504d;border-color:#2b6a66;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:6px 16px;font:500 .95rem 'DM Sans',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.item h3{font-size:1.02rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:.78rem}
+.tags span{background:#e4efe9;border-radius:6px;padding:2px 8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.item button,#lines button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:6px 14px;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer}
+#order{margin-top:34px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:22px;scroll-margin-top:70px}
+#lines{list-style:none;margin:0 0 16px;padding:0}
+#lines li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#lines li span{white-space:nowrap}
+.legend{font-size:.9rem;color:#456}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--amber);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 3px 10px #0004}
+#quiz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:520px}
+#quiz .opt{display:block;width:100%;text-align:left;margin-top:10px;background:#e4efe9;font-weight:500}
+#quiz .opt:hover{background:var(--amber)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:8px;width:100%}
+label{font-weight:500}
+footer{background:var(--ink);color:#d7e6e1;padding:44px 20px;font-size:.95rem}
+footer h3{color:#fff}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+@media (max-width:720px){
+  #burger{display:block}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:10px 20px 18px;gap:14px}
+  nav ul.open{display:flex}
+  .hero,.qa{grid-template-columns:1fr}
+  section{padding:52px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<b>Dream Chai</b>
+<button id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+<ul id="links">
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#packages">Combos and Packages</a></li>
+<li><a href="#fun">Fun Corner</a></li>
+<li><a href="#suggest">Suggestions</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section id="home" class="dark">
+<div class="wrap hero">
+<div>
+<h1>Karak chai, Malabar snacks, and a seat for everyone.</h1>
+<p>Dream Chai Group serves fresh chai, shakes and Kerala-style bites in Saudi Arabia. Pick what you like and send your order straight to us on WhatsApp.</p>
+<div class="btns">
+<a class="btn" href="#menu">View menu</a>
+<a class="btn ghost wa-link" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+</div>
+</div>
+<svg class="glass" viewBox="0 0 240 280" role="img" aria-label="A steaming glass of chai">
+<path class="steam" d="M90 74c-14-18 14-30 0-52"/>
+<path class="steam" d="M120 74c-14-18 14-30 0-52"/>
+<path class="steam" d="M150 74c-14-18 14-30 0-52"/>
+<path d="M50 96h140l-14 146a14 14 0 0 1-14 12H78a14 14 0 0 1-14-12z" fill="#f4a62a"/>
+<ellipse cx="120" cy="96" rx="70" ry="9" fill="#c77d12"/>
+<path d="M50 96h140l-14 146a14 14 0 0 1-14 12H78a14 14 0 0 1-14-12z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+<rect x="40" y="258" width="160" height="10" rx="5" fill="#fff" fill-opacity=".8"/>
+</svg>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap">
+<h2>Why people come back</h2>
+<div class="cards">
+<div class="card"><h3>Fresh every day</h3><p>Chai is brewed to order and snacks come out in fresh batches.</p></div>
+<div class="card"><h3>Easy on the wallet</h3><p>Teas start at just a few riyals, and combos make sharing cheaper.</p></div>
+<div class="card"><h3>Made for groups</h3><p>From office meetings to family gatherings, we pack chai and snacks for a crowd.</p></div>
+</div>
+</div>
+</section>
+
+<section id="menu" style="background:#e9f1ed">
+<div class="wrap">
+<h2>Our menu</h2>
+<p class="legend">Tags show vegetarian, dairy, spicy and nut-free items. If you have an allergy, tell us on WhatsApp before you order.</p>
+<div class="chips" id="chips" role="group" aria-label="Filter menu by category"></div>
+<div id="grid"></div>
+<div id="order">
+<h2 style="font-size:1.5rem">Your order</h2>
+<ul id="lines"></ul>
+<p><b>Total: SAR <span id="tot">0</span></b></p>
+<a id="send" class="btn off" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+</div>
+</div>
+</section>
+<a class="fab" href="#order">Order (<span id="cnt">0</span>)</a>
+
+<section id="packages" class="dark">
+<div class="wrap">
+<h2>Combos and packages</h2>
+<div class="cards">
+<div class="card"><h3>Evening Chai + 2 Snacks</h3><p>One chai with any two snacks from our bites list. Perfect after work.</p><p><b>SAR <span id="comboPrice"></span></b></p><a class="btn wa-q" data-q="Hi Dream Chai, I’d like the Evening Chai + 2 Snacks combo." href="#" target="_blank" rel="noopener">Order this combo</a></div>
+<div class="card"><h3>Office flask pack</h3><p>Insulated flasks of hot chai with an assorted Malabar snack platter for meetings.</p><p><b>Ask for today’s price</b></p><a class="btn wa-q" data-q="Hi Dream Chai, I’d like details of the office flask pack." href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+<div class="card"><h3>Ramadan and Eid gatherings</h3><p>Chai and snack platters for family iftars, Eid visits and large get-togethers.</p><p><b>Book early</b></p><a class="btn wa-q" data-q="Hi Dream Chai, I’d like to book a package for a Ramadan or Eid gathering." href="#" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+</div>
+</div>
+</section>
+
+<section id="fun">
+<div class="wrap">
+<h2>Fun corner</h2>
+<div class="qa">
+<div><h3>Which chai are you?</h3><div id="quiz"></div></div>
+<div><h3>Quick answers</h3>
+<details><summary>How do I order?</summary><p>Add items on the menu, then press Send order on WhatsApp. We will confirm with you there.</p></details>
+<details><summary>Can you supply an office meeting or Eid event?</summary><p>Yes. See Combos and packages and message us with the date and number of people.</p></details>
+<details><summary>What about allergies?</summary><p>Check the tags on each item and tell us about any allergy before ordering.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section id="suggest" style="background:#e9f1ed">
+<div class="wrap">
+<h2>Tell us what you’d love to see</h2>
+<p>New snack, new drink, or something we can do better. We read every message.</p>
+<form id="sug">
+<div><label for="nm">Your name</label><input id="nm" required></div>
+<div><label for="msg">Your suggestion</label><textarea id="msg" rows="4" required></textarea></div>
+<button class="btn" type="submit">Send suggestion</button>
+</form>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="wrap foot">
+<div><h3>Dream Chai Group</h3><p>Fresh chai, shakes and Malabar snacks in Saudi Arabia.</p><p>Built as a web development student project with the permission of the owner of Dream Chai Group.</p></div>
+<div><h3>Contact</h3><p>WhatsApp: <a class="wa-link" href="#" target="_blank" rel="noopener">message us</a></p><p>Hours: add opening hours here</p></div>
+<div><h3>Follow us</h3><a class="btn" href="https://www.instagram.com/dream_chai_dmm/" target="_blank" rel="noopener">Follow @dream_chai_dmm on Instagram</a></div>
+</div>
+</footer>
+
+<script>
+// TODO: replace with the cafe's real WhatsApp number (country code first, no + or spaces).
+const PHONE="966500000000";
+// TODO: confirm every price with the owner. Prices are in SAR.
+const COMBO_PRICE=8;
+// [category, name, price, tags]  v=vegetarian d=dairy s=spicy n=nut-free  (TODO: confirm tags with the owner)
+const ITEMS=[
+["Hot Drinks","Dream Chai Special Karak Chai",3,"vdn"],["Hot Drinks","Samovar Tea",2,"vn"],["Hot Drinks","Dream Chai Special Tea",3,"vdn"],
+["Cold Drinks and Shakes","Madakka Lassi",8,"vd"],["Cold Drinks and Shakes","Fruit Lassi",8,"vd"],["Cold Drinks and Shakes","Caramel Boba Tea",12,"vd"],["Cold Drinks and Shakes","Thai Milk Tea",10,"vd"],["Cold Drinks and Shakes","Oreo Chocolate Shake",12,"vd"],["Cold Drinks and Shakes","Creamy Cold Coffee",10,"vd"],["Cold Drinks and Shakes","Fresh Mojito",8,"vn"],["Cold Drinks and Shakes","Fresh Juices",8,"vn"],["Cold Drinks and Shakes","Milkshakes",10,"vd"],
+["Snacks, Bites and Sweets","Kunthal Nirachath",3,""],["Snacks, Bites and Sweets","Chakka Ada",4,"v"],["Snacks, Bites and Sweets","Cutlet",3,""],["Snacks, Bites and Sweets","Cheese Samosa",4,"vd"],["Snacks, Bites and Sweets","Special Veg Maggi",8,"vs"],["Snacks, Bites and Sweets","Sandwiches",8,""],["Snacks, Bites and Sweets","Brownies",6,"d"],["Snacks, Bites and Sweets","Cookies",3,""]
+];
+const TAGS={v:"🌱 Veg",d:"🥛 Dairy",s:"🌶️ Spicy",n:"🚫🥜 Nut-free"};
+const $=s=>document.querySelector(s);
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+let cat="All",cart={};
+
+document.querySelectorAll(".wa-link").forEach(a=>a.href=wa("Hi Dream Chai, I have a question."));
+document.querySelectorAll(".wa-q").forEach(a=>a.href=wa(a.dataset.q));
+$("#comboPrice").textContent=COMBO_PRICE;
+$("#burger").onclick=e=>{const o=$("#links").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
+$("#links").onclick=()=>$("#links").classList.remove("open");
+
+function drawChips(){
+  $("#chips").innerHTML=["All",...new Set(ITEMS.map(i=>i[0]))].map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
+  $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawChips();drawMenu()});
+}
+function drawMenu(){
+  $("#grid").innerHTML=ITEMS.map((it,i)=>cat=="All"||it[0]==cat?`<article class="item"><div><h3>${it[1]}</h3><p class="tags">${[...it[3]].map(t=>`<span>${TAGS[t]}</span>`).join("")}</p></div><div class="row"><b>SAR ${it[2]}</b><button onclick="chg(${i},1)" aria-label="Add ${it[1]} to order">Add</button></div></article>`:"").join("");
+}
+function chg(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);drawCart()}
+function drawCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]);let tot=0,n=0;
+  $("#lines").innerHTML=ids.length?ids.map(k=>{const it=ITEMS[k];tot+=it[2]*cart[k];n+=cart[k];
+    return `<li>${it[1]}<span><button aria-label="Remove one ${it[1]}" onclick="chg(${k},-1)">-</button> ${cart[k]} <button aria-label="Add one ${it[1]}" onclick="chg(${k},1)">+</button></span><b>SAR ${it[2]*cart[k]}</b></li>`}).join(""):"<li>Nothing here yet. Add items from the menu.</li>";
+  $("#tot").textContent=tot;$("#cnt").textContent=n;
+  const b=$("#send");b.classList.toggle("off",!n);
+  b.href=wa("Hi Dream Chai, I’d like to order:\n"+ids.map(k=>`${cart[k]} x ${ITEMS[k][1]}`).join("\n")+`\nTotal: SAR ${tot}`);
+}
+
+const Q=[["Your perfect evening is…",["Loud, with friends","Quiet, with a book","Somewhere new"]],["Pick a snack",["Cheese samosa","Chakka ada","Special veg Maggi"]],["Your chai strength",["Strong and bold","Mild and milky","Surprise me"]]];
+const R=["Karak Chai: bold, warm and always the centre of the table. Try our Dream Chai Special Karak Chai.","Samovar Tea: calm, steady and quietly everyone’s favourite. Try our Samovar Tea.","Caramel Boba Tea: playful and full of surprises. Try our Caramel Boba Tea."];
+let qi=0,sc=[0,0,0];
+function drawQ(){
+  if(qi>=Q.length){$("#quiz").innerHTML=`<h3>You are ${R[sc.indexOf(Math.max(...sc))]}</h3><button class="btn" onclick="qi=0;sc=[0,0,0];drawQ()">Play again</button>`;return}
+  $("#quiz").innerHTML=`<p>Question ${qi+1} of ${Q.length}</p><h3>${Q[qi][0]}</h3>`+Q[qi][1].map((o,j)=>`<button class="opt" onclick="sc[${j}]++;qi++;drawQ()">${o}</button>`).join("");
+}
+$("#sug").onsubmit=e=>{e.preventDefault();const f=e.target;window.open(wa(`Suggestion from ${f.nm.value}:\n${f.msg.value}`),"_blank");f.reset()};
+
+drawChips();drawMenu();drawCart();drawQ();
+</script>
+</body>
+</html>
